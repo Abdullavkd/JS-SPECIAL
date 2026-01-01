@@ -635,28 +635,195 @@
 
 
 
-// Object Oriented Programming
-class MyClass{
-    // constructor function
-    constructor(item, count, price){
-        this.item = item;
-        this.count = count;
-        this.price = price;
-    }
+// // Object Oriented Programming
+// class MyClass{
+//     // constructor function
+//     constructor(item, count, price){
+//         this.item = item;
+//         this.count = count;
+//         this.price = price;
+//     }
 
-    //
-    productFeature(){
-        console.log(`It is a Fruit. It's Price is ${this.price}. There is ${this.count} Stocks Available.`)
-    }
+//     //
+//     productFeature(){
+//         console.log(`It is a Fruit. It's Price is ${this.price}. There is ${this.count} Stocks Available.`)
+//     }
 
-}
+// }
 
-const productOne = new MyClass("Banana", 100, 47);
-const productTwo = new MyClass("Apple", 50, 37);
-const productThree = new MyClass("Orange", 70, 35);
+// const productOne = new MyClass("Banana", 100, 47);
+// const productTwo = new MyClass("Apple", 50, 37);
+// const productThree = new MyClass("Orange", 70, 35);
 
-console.log(productOne, productTwo, productThree);
-productTwo.productFeature()
+// console.log(productOne, productTwo, productThree);
+// productTwo.productFeature()
+
+
+
+
+
+
+// console.log(`
+    
+    
+//     -----------------------------set and get-----------------------------
+    
+//     `);
+
+
+// class MyClassTwo {
+//     constructor(item, count, price){
+//         this.item = item;
+//         this.count = count;
+//         this.price = price;
+//     }
+
+//     get item(){
+//         this._item = this.item;
+//     }
+
+//     set item(value) {
+//         if(value.length < 5) {
+//             console.log("Item's name is too small.'");
+//             return;
+//         }
+//         this._item = value;
+//     }
+// }
+
+// const newItem = new MyClassTwo("and",43,890);
+// console.log(newItem)
+
+
+
+
+
+
+// class Button {
+//   constructor(value) {
+//     this.value = value;
+//   }
+
+//   click() {
+//     console.log(this.value);
+//   }
+// }
+
+// let button = new Button("hello");
+
+
+// setTimeout(button.click, 1000); // undefined
+// // it is why?
+// // when we pass a callback in object method, it will lost the "this"
+
+
+
+
+
+// function Clock({ template }) {
+  
+//     let timer;
+  
+//     function render() {
+//       let date = new Date();
+  
+//       let hours = date.getHours();
+//       if (hours < 10) hours = '0' + hours;
+  
+//       let mins = date.getMinutes();
+//       if (mins < 10) mins = '0' + mins;
+  
+//       let secs = date.getSeconds();
+//       if (secs < 10) secs = '0' + secs;
+  
+//       let output = template
+//         .replace('h', hours)
+//         .replace('m', mins)
+//         .replace('s', secs);
+  
+//       console.log(output);
+//     }
+  
+//     this.stop = function() {
+//       clearInterval(timer);
+//     };
+  
+//     this.start = function() {
+//       render();
+//       timer = setInterval(render, 1000);
+//     };
+  
+//   }
+  
+//   let clock = new Clock({template: 'h:m:s'});
+//   clock.start();
+
+
+
+
+
+
+
+
+
+//   // Inheritense
+//   class ClassOne{
+//     constructor(institute, field, rating){
+//         this.institute = institute,
+//         this.field = field,
+//         this.rating = rating
+//     }
+
+//     promotion(){
+//         console.log(`${this.institute} is Most Famous ${this.field} Institute in Kerala. It has Gotten ${this.rating} Star Rating.`)
+//     }
+//   }
+
+
+//   class School extends ClassOne{
+
+//     ads(){
+//         console.log(`${this.institute} is Most Famous ${this.field} School With ${this.rating} Star Rating.`)
+//     }
+//   }
+
+//   let institute1 = new School("LevelX", "Coding", 5);
+//   institute1.promotion();
+//   let school1 = new School("Vadhi Huda", "Private", 4);
+//   school1.ads();
+
+
+
+
+
+
+//   // extend a function to a class
+
+//   function holiday() {
+//     return class Test{
+//         constructor(name, age){
+//             this.name = name,
+//             this.age = age
+//         }
+//         oneWay(){
+//             console.log(this.name, this.age)
+//         }
+//     }
+//   }
+
+//   class ClassExFn extends holiday(){
+    
+//     oneDay() {
+//         console.log("It is the Test For ");
+//     }
+//   }
+//   const testFn = new ClassExFn("Salim", 23);
+
+//   testFn.oneWay();
+
+
+
+
 
 
 
@@ -665,98 +832,32 @@ productTwo.productFeature()
 
 console.log(`
     
+    -------------------------Four Pillers of OOPS------------------------------
+            Encapsulation, Abstraction, Inheritence, Polimorphism
     
-    -----------------------------set and get-----------------------------
-    
-    `);
+    `)
 
 
-class MyClassTwo {
-    constructor(item, count, price){
-        this.item = item;
-        this.count = count;
-        this.price = price;
+
+    // giving # before a variable is Encapsulation to make it private
+class Popular {
+    #balance = 0;
+
+    addBal(amount){
+        this.#balance+=amount
     }
 
-    get item(){
-        this._item = this.item;
-    }
-
-    set item(value) {
-        if(value.length < 5) {
-            console.log("Item's name is too small.'");
-            return;
-        }
-        this._item = value;
+    showBal(){
+        console.log(this.#balance);
     }
 }
+personOne = new Popular();
+personTwo = new Popular();
+personOne.addBal(201);
+personOne.addBal(301);
 
-const newItem = new MyClassTwo("and",43,890);
-console.log(newItem)
-
-
-
-
-
-
-class Button {
-  constructor(value) {
-    this.value = value;
-  }
-
-  click() {
-    console.log(this.value);
-  }
-}
-
-let button = new Button("hello");
-
-
-setTimeout(button.click, 1000); // undefined
-// it is why?
-// when we pass a callback in object method, it will lost the "this"
-
-
-
-
-
-function Clock({ template }) {
-  
-    let timer;
-  
-    function render() {
-      let date = new Date();
-  
-      let hours = date.getHours();
-      if (hours < 10) hours = '0' + hours;
-  
-      let mins = date.getMinutes();
-      if (mins < 10) mins = '0' + mins;
-  
-      let secs = date.getSeconds();
-      if (secs < 10) secs = '0' + secs;
-  
-      let output = template
-        .replace('h', hours)
-        .replace('m', mins)
-        .replace('s', secs);
-  
-      console.log(output);
-    }
-  
-    this.stop = function() {
-      clearInterval(timer);
-    };
-  
-    this.start = function() {
-      render();
-      timer = setInterval(render, 1000);
-    };
-  
-  }
-  
-  let clock = new Clock({template: 'h:m:s'});
-  clock.start();
+personOne.showBal();
+personTwo.showBal();
 
 
 
@@ -765,5 +866,3 @@ function Clock({ template }) {
 
 
 
-
-  
