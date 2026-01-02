@@ -830,34 +830,68 @@
 
 
 
-console.log(`
+// console.log(`
     
-    -------------------------Four Pillers of OOPS------------------------------
-            Encapsulation, Abstraction, Inheritence, Polimorphism
+//     -------------------------Four Pillers of OOPS------------------------------
+//             Encapsulation, Abstraction, Inheritence, Polimorphism
     
-    `)
+//     `)
 
 
 
-    // giving # before a variable is Encapsulation to make it private
-class Popular {
+//     // giving # before a variable is Encapsulation to make it private
+// class Popular {
+//     #balance = 0;
+
+//     addBal(amount){
+//         this.#balance+=amount
+//     }
+
+//     showBal(){
+//         console.log(this.#balance);
+//     }
+// }
+// personOne = new Popular();
+// personTwo = new Popular();
+// personOne.addBal(201);
+// personOne.addBal(301);
+
+// personOne.showBal();
+// personTwo.showBal();
+
+
+
+
+
+
+
+
+// Practice Encapsulation
+class SmartWallet{
     #balance = 0;
 
-    addBal(amount){
-        this.#balance+=amount
+    constructor(initialBal){
+        initialBal >= 0 ? this.#balance = initialBal:this.#balance = 0;
     }
 
-    showBal(){
-        console.log(this.#balance);
+    addMoney(amount){
+        if(amount > 0) {
+            this.#balance += amount;
+            console.log(`Success: Added ${amount} to Balance. Total Balance is ${this.#balance}.`)
+        }else{
+            console.log("Error: Please Enter a Positive Value")
+        }
+    }
+
+    get showBalance(){
+        console.log(this.#balance)
     }
 }
-personOne = new Popular();
-personTwo = new Popular();
-personOne.addBal(201);
-personOne.addBal(301);
 
-personOne.showBal();
-personTwo.showBal();
+const suhail = new SmartWallet();
+suhail.addMoney(4);
+suhail.addMoney(4);
+suhail.showBalance;
 
 
 
@@ -866,3 +900,120 @@ personTwo.showBal();
 
 
 
+
+// Practice Abstract
+class Microwave{
+
+    #on = false;
+    start(){
+        this.#on = true;
+        console.log("Started Microwave");
+        this.#rotatePlate();
+        this.#generateWaves();
+        this.#activateCoolingFan();
+    }
+
+    stop(){
+        this.#on = false;
+        console.log("Stopped Microwave");
+        this.#rotatePlate();
+        this.#generateWaves();
+        this.#activateCoolingFan();
+    }
+
+    setTimer(){
+        if(this.#on == true) {
+            console.log("Timer is Ready")
+        }else{
+            console.log("Please Turn on MicroWave")
+        }
+    }
+
+    #rotatePlate(){
+        this.#on == true ? console.log("Started Rotating Plate...") : console.log("Stopped Rotating Plate...");
+    }
+    #generateWaves(){
+        this.#on == true ? console.log("Generating Waves") : console.log("Stopping Waves");
+    }
+    #activateCoolingFan(){
+        this.#on == true ? console.log("Activated Cooling Fan") : console.log("Stopped Cooling Fan");
+    }
+}
+
+const dayOne = new Microwave();
+dayOne.start()
+dayOne.setTimer();
+dayOne.stop();
+
+
+
+
+
+
+
+
+
+
+// Practice Inheritance
+class ElectronicDevice{
+    constructor(brand) {
+        this.brand = brand;
+    }
+    onButton(){
+        console.log(`Turned On ${this.brand}`)
+    }
+}
+
+class Laptop extends ElectronicDevice{
+    openWhatsapp(){
+        console.log(`Opened Whatsapp on You ${this.brand} Laptop.`)
+    }
+}
+
+class WashingMachine extends ElectronicDevice{
+    spinMachine(){
+        console.log(`Started to Spin Your ${this.brand} Washing Machine.`)
+    }
+}
+
+const myLap = new Laptop("Dell");
+const myWash = new WashingMachine("LG");
+myLap.onButton();
+myLap.openWhatsapp();
+
+myWash.onButton();
+myWash.spinMachine();
+
+
+
+
+
+
+
+
+
+
+// Practice Plomorphism
+class AnimallSounds{
+    constructor(animal){
+        this.animal = animal;
+    }
+    sound(){
+        if(this.animal == "dog"){
+            console.log("The Dog Barks.")
+        }else if(this.animal == "cow"){
+            console.log("The Cow Mooes.")
+        }else if(this.animal == "cat") {
+            console.log("The Cat Meows")
+        }else{
+            console.log("The Animal is not Available.")
+        }
+    }
+}
+
+const myDog = new AnimallSounds("dog");
+const myCow = new AnimallSounds("cow");
+const myCat = new AnimallSounds("cat");
+myDog.sound()
+myCow.sound()
+myCat.sound()
